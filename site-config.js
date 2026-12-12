@@ -2,21 +2,8 @@ window.StudioBoxConfig = Object.freeze({
   siteUrl: 'https://studiobox.in',
   supabaseUrl: 'https://' + 'yiwdkjvogynsnyxqajdv' + '.supabase.co',
   supabaseAnonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inlpd2RranZvZ3luc255eHFhamR2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ4MDAxNjgsImV4cCI6MjExMDM3NjE2OH0.Da7geeedLSQU-RxqFFxTT3NDMpTeuCvGOd5Dr7zN3MA',
-  // Keep ads off until site approval, ad-unit slots, and consent handling are configured.
-  adsenseConsentConfigured: false,
-  adsenseClient: 'ca-pub-4824579216100935',
-  adsenseSlots: {
-    top: '',
-    content: '',
-    default: ''
-  },
-  // The key ID is public; the Razorpay secret belongs in Firebase Secret Manager.
-  // Functions authenticate Firebase tokens and verify payment signatures server-side.
+  // The key ID is public; Cloudflare Worker secrets hold payment credentials server-side.
   razorpayKeyId: 'rzp_live_U8G6bYhVSVOIiN',
-  razorpayOrderEndpoint: 'https://asia-south1-studiobox-ea9e8.cloudfunctions.net/razorpayCreateOrder',
-  razorpayVerifyEndpoint: 'https://asia-south1-studiobox-ea9e8.cloudfunctions.net/razorpayVerifyPayment',
-  razorpayStatusEndpoint: 'https://asia-south1-studiobox-ea9e8.cloudfunctions.net/razorpaySubscriptionStatus',
-  aiCreditEndpoint: 'https://asia-south1-studiobox-ea9e8.cloudfunctions.net/consumeAICredit',
   // Optional HTTPS destinations; blank values use contextual search links.
   affiliateLinks: {
     ringLight: '',
@@ -26,6 +13,18 @@ window.StudioBoxConfig = Object.freeze({
     photoLight: ''
   }
 });
+
+(function ensureAdsLoaded() {
+  const configScript = document.currentScript;
+  if (!configScript?.src) return;
+  const alreadyIncluded = Array.from(document.scripts)
+    .some(script => new URL(script.src, document.baseURI).pathname.endsWith('/ads.js'));
+  if (alreadyIncluded) return;
+  const adsScript = document.createElement('script');
+  adsScript.src = new URL('ads.js?v=ads-safe-4', configScript.src).href;
+  adsScript.async = true;
+  document.head.appendChild(adsScript);
+})();
 
 document.addEventListener('DOMContentLoaded', () => {
   const content = document.querySelector('main.content');
