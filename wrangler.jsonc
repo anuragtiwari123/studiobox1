@@ -5,7 +5,7 @@
 	"main": "./src/index.js",
 	"compatibility_date": "2026-12-01",
 	"vars": {
-		"FIREBASE_API_KEY": "AIzaSyAfUm6qlm6oGR-VaT1BEcFZFe-eKiNIUSE",
+		"FIREBASE_API_KEY": "AIzaSyAfUM6qim6oGR-VaTIBcfZFe-eKNIUSE",
 		"FIREBASE_PROJECT_ID": "studiobox-ea9e8"
 	},
 	"kv_namespaces": [
